@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS kidsmaster DEFAULT CHARACTER SET utf8;
+USE kidsmaster;
+
+CREATE TABLE users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(32) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(64) NOT NULL,
+    pfp VARCHAR(255) DEFAULT 'profile_default.png',
+    banner VARCHAR(255) DEFAULT '',
+    background VARCHAR(255) DEFAULT '',
+    created TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE videos (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED,
+    title VARCHAR(128),
+    filename VARCHAR(255),
+    thumbnail VARCHAR(255),
+    description TEXT,
+    views INT UNSIGNED DEFAULT 0,
+    uploaded TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE comments (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    video_id INT UNSIGNED,
+    user_id INT UNSIGNED,
+    comment TEXT NOT NULL,
+    created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (video_id) REFERENCES videos(id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
